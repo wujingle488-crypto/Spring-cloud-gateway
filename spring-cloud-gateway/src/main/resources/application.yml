@@ -1,0 +1,58 @@
+server:
+  port: 9000
+spring:
+  application:
+    name: spring-cloud-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.58.134
+        username: nacos
+        password: nacos
+    gateway:
+      routes: # 网关路由配置
+        - id: order-feign-consumer # 网关id 自定义 保持唯一即可 一般用服务的application name
+#          uri: http://localhost:8080/order # 路由的目标地址
+          uri: lb://order-feign-consumer # 路由的目标地址，将来去nacos注册中心中查找服务
+          predicates:
+            - Path=/order/** # 按照请求路径匹配 将请求路径为/order/的请求 路由到http://localhost:8080/order/xx处理
+          filters:
+            - AddRequestHeader=age,13 #该过滤器只针对当前route生效 ,在路由到目的地的时候添加请求头 age=13
+            - DateConvert=pattern,yyyy-MM-dd HH:mm:ss # 自定义过滤器工厂
+          metadata:
+            cors:
+              allowedOrigins: # 允许哪些网站的跨域请求
+                - "http://localhost:63342"
+              allowedMethods: # 允许跨域的请求方式
+                - "GET"
+                - "POST"
+                - "DELETE"
+                - "PUT"
+                - "OPTIONS"
+              allowedHeaders: "*" # 允许再请求中携带的头信息
+              allowCredentials: true # 是否允许携带cookie
+              maxAge: 360000 # 跨域检测的有效期 单位秒
+        - id: user-feign-provider
+          # uri: http://localhost:8081/user
+          uri: lb://user-feign-provider
+          predicates:
+            - Path=/user/**
+            # - Cookie=name,\w*
+#      default-filters: # 默认过滤器，对所有route生效
+#        -  AddRequestHeader=age,13
+#      globalcors: # 全局跨域配置
+#        add-to-simple-url-handler-mapping: true
+#        cors-configurations:
+#          '[/**]': # 匹配的路径，/**代表这个应用所有路径都应用以下跨域配置
+#            allowed-origins: # 允许那些网站的跨域请求
+#              - "http://localhost:63342/"
+#            allowed-methods: # 允许跨域请求的方法
+#              - "GET"
+#              - "POST"
+#              - "DELETE"
+#              - "PUT"
+#              - "OPTIONS"
+#            allowed-headers: "*" # 允许在请求中携带的头信息
+#            allow-credentials: true # 是否允许携带cookie
+#            max-age: 360000 # 跨域检测的有效期 单位秒
+

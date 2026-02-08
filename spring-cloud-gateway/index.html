@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>测试网关跨域</title>
+        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+        <script>
+            axios.get("http://localhost:9000/order/102?token=123")
+                .then(resp=>console.log(resp.data));
+            axios.get("http://localhost:9000/user/2?token=123")
+                .then(resp=>console.log(resp.data));
+        </script>
+    </head>
+    <body>
+    </body>
+</html>

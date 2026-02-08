@@ -1,0 +1,38 @@
+# 1.直接访问微服务
+GET localhost:8080/order/102
+
+###
+# 2.通过网关来访问服务消费者
+GET localhost:9000/order/103
+
+###
+# 3.通过网关访问服务提供者
+GET localhost:9000/user/2
+
+###
+# 4.测试cookie断言条件
+GET localhost:9000/user/2
+
+###
+GET localhost:9000/user/2
+Cookie: name=zhangsan
+
+###
+# 5.测试gateway局部过滤器 | 默认过滤器
+GET localhost:9000/order/102
+
+###
+GET localhost:9000/user/2
+Cookie: name=zhangsan
+
+###
+# 6.测试自定义局部过滤器
+GET localhost:9000/order/102?date=1770437390804
+
+###
+# 7.测试全局负载均衡过滤器
+GET localhost:9000/order/102
+
+###
+# 8.测试全局自定义过滤器
+GET localhost:9000/order/102?token=1213213213123
